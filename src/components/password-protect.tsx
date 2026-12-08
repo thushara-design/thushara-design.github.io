@@ -4,6 +4,7 @@ import { IntroLoader } from "./intro-loader";
 import { box, dot, frame, strokes, trace, type Point3, type Shape } from "../lib/iso-drawing";
 import { consumeToken, readGrant, verify, verifySync, writeGrant } from "../lib/access";
 import { IntroDoneContext, markIntroGone } from "../lib/intro";
+import { links } from "../data/profile";
 
 interface PasswordProtectProps {
   onUnlock: () => void;
@@ -136,7 +137,7 @@ export const PasswordProtect: React.FC<PasswordProtectProps> = ({ onUnlock }) =>
       </div>
 
       <p className="load-foot">
-        Need access? <a href="mailto:thusharavarghese9@gmail.com">Email me</a>
+        Need access? <a href={`mailto:${links.email}`}>{links.email}</a>
       </p>
     </div>
   );

@@ -599,13 +599,18 @@ p {
   font-size: var(--t-label);
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  text-align: center;
   color: #8A867C;
 }
 
+/* The address itself, written as it's typed, so a phone with no mail app set
+   up can still copy it. Kept whole: a narrow phone moves it to its own line. */
 .load-foot a {
   color: #F5F4EF;
   text-decoration: underline;
   text-underline-offset: 4px;
+  text-transform: none;
+  white-space: nowrap;
   transition: color var(--dur-hover) var(--ease);
 }
 
