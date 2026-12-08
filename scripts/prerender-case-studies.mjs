@@ -13,6 +13,11 @@
  * (`isAccessibleForFree: false` plus the gated selector), which is the
  * sanctioned way to index gated content rather than cloaking it.
  *
+ * LOCK-OFF (Dec 2026): the gate is switched off while job hunting, here and in
+ * src/components/password-protect.tsx. The paywall markup and the password
+ * form are commented out, and a reader goes straight to the designed page. To
+ * bring it back, uncomment the LOCK-OFF blocks and delete the redirect script.
+ *
  * The text is therefore readable in page source. That is unavoidable: an LLM
  * crawler and a curious human read the same bytes. The gate stops browsing,
  * not inspection. Content is rendered from the real components, so it cannot
@@ -117,12 +122,13 @@ const page = (cs, body, secrets, links) => `<!DOCTYPE html>
   mainEntityOfPage: `${SITE}/case-studies/${cs.slug}.html`,
   // Declares the gate to Google. Without this, serving the full text to a
   // crawler while walling the reader would read as cloaking.
-  isAccessibleForFree: false,
-  hasPart: {
-    "@type": "WebPageElement",
-    isAccessibleForFree: false,
-    cssSelector: ".gated",
-  },
+  // LOCK-OFF:
+  // isAccessibleForFree: false,
+  // hasPart: {
+  //   "@type": "WebPageElement",
+  //   isAccessibleForFree: false,
+  //   cssSelector: ".gated",
+  // },
 })}</script>
 <style>
 body{max-width:46rem;margin:0 auto;padding:2.5rem 1.25rem;
@@ -131,7 +137,7 @@ h1{font-size:2rem;line-height:1.15;margin:0 0 .5rem}h2{font-size:1.25rem;margin:
 dt{font-weight:600;margin-top:.5rem}dd{margin:0}em{color:#666}
 a{color:#1a1a1a}hr{border:0;border-top:1px solid #ddd;margin:2rem 0}
 /* Locked until the script says otherwise, so the body never flashes. */
-.gated{display:none}
+/* LOCK-OFF: .gated{display:none} */
 #gate{border:1px solid #ddd;border-radius:12px;padding:1.5rem;margin:2rem 0;background:#fffdf7}
 #gate h2{margin:0 0 .35rem;font-size:1.05rem}
 #gate p{margin:0 0 1rem;color:#666;font-size:.9rem}
@@ -155,6 +161,7 @@ a{color:#1a1a1a}hr{border:0;border-top:1px solid #ddd;margin:2rem 0}
   Array.isArray(cs.responsibilities) ? cs.responsibilities.join(", ") : cs.responsibilities || "—")}</dd>
 </dl>
 
+<!-- LOCK-OFF: the password form and its script.
 <section id="gate">
 <h2>The rest of this case study is private</h2>
 <p>Enter the password, or open the link you were sent, to read it in full.</p>
@@ -242,6 +249,16 @@ ${body}
       e.target.elements.k.value = "";
     });
   });
+})();
+</script>
+-->
+
+<script>
+// LOCK-OFF: everyone gets in, so a reader goes straight to the designed page.
+// A share link's ?k= goes along, so Clarity still logs which link it was.
+(function () {
+  var k = new URLSearchParams(location.search).get("k");
+  location.replace("/?ref=${cs.slug}" + (k ? "&k=" + encodeURIComponent(k) : ""));
 })();
 </script>
 </body>

@@ -197,13 +197,19 @@ const startAnalytics = () => {
 // The loading screen is a fixed layer that rises away, so whatever's behind it,
 // the gate or the work, is already painted as it clears. The work's own
 // entrance starts as it's uncovered.
+//
+// LOCK-OFF (Dec 2026): the password screen is switched off while job hunting,
+// so everyone gets straight to the work. Share links still log `unlock-<label>`
+// to Clarity, since `resolveEntry` runs either way. To bring the lock back,
+// uncomment the three LOCK-OFF blocks below and the two in
+// scripts/prerender-case-studies.mjs, and delete its redirect script.
 export const AuthGate = ({ children }: { children: ReactNode }) => {
   const [entry] = useState(resolveEntry);
-  const [isLocked, setIsLocked] = useState(entry.locked);
+  // LOCK-OFF: const [isLocked, setIsLocked] = useState(entry.locked);
   const [showIntro, setShowIntro] = useState(entry.intro);
   const [lifted, setLifted] = useState(!entry.intro);
 
-  const handleUnlock = useCallback(() => setIsLocked(false), []);
+  // LOCK-OFF: const handleUnlock = useCallback(() => setIsLocked(false), []);
   const handleIntroLift = useCallback(() => setLifted(true), []);
   const handleIntroDone = useCallback(() => setShowIntro(false), []);
 
@@ -217,14 +223,15 @@ export const AuthGate = ({ children }: { children: ReactNode }) => {
 
   const intro = showIntro ? <IntroLoader onLift={handleIntroLift} onDone={handleIntroDone} /> : null;
 
-  if (isLocked) {
-    return (
-      <div className="relative min-h-screen font-sans text-dark">
-        {intro}
-        <PasswordProtect onUnlock={handleUnlock} />
-      </div>
-    );
-  }
+  // LOCK-OFF:
+  // if (isLocked) {
+  //   return (
+  //     <div className="relative min-h-screen font-sans text-dark">
+  //       {intro}
+  //       <PasswordProtect onUnlock={handleUnlock} />
+  //     </div>
+  //   );
+  // }
 
   return (
     <>
