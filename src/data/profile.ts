@@ -27,6 +27,64 @@ export const searchable = [
   "End to end: user research, information architecture, complex B2B workflows, design systems, and shipped UI.",
 ];
 
+export interface OffDutyItem {
+  title: string;
+  /** Always two short lines (about 21 characters each at most), so every
+   *  card's note is the same height on every screen. */
+  note: [string, string];
+  href?: string;
+  /** Opens in a new tab, with the ↗ arrow. */
+  external?: boolean;
+  /** The card's picture: a photo or drawing, the live journey map (so it
+   *  follows the theme), or, for a book I'm reading rather than one I made,
+   *  a line drawing of an open book instead of its real cover (the author
+   *  is read out to screen readers after the note). */
+  thumb:
+    | { kind: "image"; src: string; position?: string }
+    | { kind: "map" }
+    | { kind: "book"; author: string };
+}
+
+/**
+ * The small "and the rest." corner at the foot of the About page: the
+ * way into the journey map, and the things I make and read outside work.
+ */
+export const offDuty: OffDutyItem[] = [
+  {
+    title: "How I got here",
+    note: ["The long way round,", "on an illustrated map."],
+    href: "/journey",
+    external: true,
+    thumb: { kind: "map" },
+  },
+  {
+    title: "Nature archive",
+    note: ["building a hand-drawn", "nature archive slowly"],
+    href: "https://in.pinterest.com/serenitypalette/",
+    external: true,
+    thumb: { kind: "image", src: "/images/journey/watercolour-meadow.webp", position: "50% 60%" },
+  },
+  {
+    title: "Children's book",
+    note: ["A kids' travel story,", "my first and last."],
+    href: "https://www.waterstones.com/author/thushara-varghese/10198816",
+    external: true,
+    thumb: { kind: "image", src: "/images/elsewhere/jovee-page.webp" },
+  },
+  {
+    title: "tintype",
+    note: ["Brand directions from", "20+ design movements."],
+    href: "https://tintype.world",
+    external: true,
+    thumb: { kind: "image", src: "/images/elsewhere/tintype.webp", position: "top" },
+  },
+  {
+    title: "Currently reading",
+    note: ["Finite and", "Infinite Games."],
+    thumb: { kind: "book", author: "James P. Carse" },
+  },
+];
+
 export const links = {
   medium: "https://medium.com/@thusharavarghese",
   linkedin: "https://www.linkedin.com/in/thushara-v",

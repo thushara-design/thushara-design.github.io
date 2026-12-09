@@ -2,6 +2,7 @@ import { createRoot } from "react-dom/client";
 import { BrowserRouter, Route, Routes } from "react-router";
 import App from "./App";
 import { AboutMe } from "./pages/AboutMe";
+import { Journey } from "./pages/Journey";
 import { AuthGate } from "./components/password-protect";
 import { ThemeProvider } from "./lib/theme";
 import "./index.css";
@@ -21,6 +22,7 @@ createRoot(root).render(
           <Route index element={<App />} />
           <Route path="about" element={<AboutMe />} />
           <Route path="about-me" element={<AboutMe />} />
+          <Route path="journey" element={<Journey />} />
         </Routes>
       </AuthGate>
     </BrowserRouter>

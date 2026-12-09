@@ -819,12 +819,16 @@ p {
 
 .hero.is-held .turn-word > span,
 .about-v3-head.is-held .turn-word > span,
+.about-elsewhere.is-held .turn-word > span,
+.journey-head.is-held .turn-word > span,
 .work-project-row.is-held .turn-word > span {
   transform: translateY(140%) rotate(4deg);
 }
 
 .hero.is-turning .turn-word > span,
 .about-v3-head.is-turning .turn-word > span,
+.about-elsewhere.is-turning .turn-word > span,
+.journey-head.is-turning .turn-word > span,
 .work-project-row.is-turning .turn-word > span {
   animation: hero-turn 850ms cubic-bezier(0.2, 0.75, 0.25, 1) var(--d, 0ms) backwards;
 }
@@ -2212,6 +2216,64 @@ p {
   margin-left: var(--space-xs);
 }
 
+.about-v3-link-icon {
+  display: none;
+}
+
+/* Phones: Medium and the email become bare icons, like the social rail's,
+   on one line with the resume button. Each is a 44px tap target with the
+   icon centred; the first is pulled left so its icon lines up with the
+   text above. Each keeps its words for screen readers. */
+@media (max-width: 760px) {
+  .about-v3-links {
+    flex-wrap: nowrap;
+    gap: 0;
+  }
+
+  .about-v3-links a.about-v3-link {
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-left: 0;
+    color: var(--ink);
+    transition: color var(--dur-hover) var(--ease);
+  }
+
+  .about-v3-links a.about-v3-link:first-child {
+    margin-left: -0.6875rem;
+  }
+
+  .about-v3-links a.about-v3-link::after {
+    display: none;
+  }
+
+  .about-v3-links a.about-v3-link:hover {
+    color: var(--accent);
+  }
+
+  .about-v3-link-icon {
+    display: block;
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+
+  .about-v3-link-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .about-v3-links a.about-v3-resume {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    margin-left: var(--space-xs);
+  }
+}
+
 /* ── About: testimonial carousel (editorial, with controls) ────────────────── */
 /* Lives inside the left column, beneath the photo, fills its width. */
 .tm {
@@ -2900,10 +2962,6 @@ p {
   .about-v3-kicker {
     font-size: 0.62rem;
     letter-spacing: 0.06em;
-  }
-
-  .about-v3-links {
-    gap: var(--space-xs);
   }
 
   .work-project-media {
@@ -3630,4 +3688,1017 @@ a:focus-visible {
   font-size: 0.9rem;
   line-height: 1.55;
   color: var(--muted);
+}
+
+/* ── Journey: "How I got here", the illustrated map at /journey ─────────────
+   A line-art map (components/journey-art.tsx) with real buttons laid over
+   its checkpoints. Picking one fills the panel beside the map; on phones and
+   tablets the panel is a sheet that slides up from the bottom instead. */
+
+.journey {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.journey-wrap {
+  width: 100%;
+  max-width: calc(var(--container) + 2 * (var(--gutter) + 48px));
+  margin: 0 auto;
+  padding: var(--space-sm) calc(var(--gutter) + 48px) var(--gap-group);
+}
+
+.journey-head {
+  display: grid;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--line);
+}
+
+.journey-head h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(2.8rem, 5.75vw, 5.625rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.journey-lede {
+  max-width: 52ch;
+  color: var(--muted);
+  font-size: var(--t-body);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+/* Desktop: the map and the panel share one stage the height of the window,
+   so the whole road is in view at once, and the panel's previous and next
+   are always on screen. The map takes its width from that height (it's
+   1000 x 1320), short of 58% of the row; the panel takes up to 34rem of
+   what's left, out at the right edge. */
+.journey-layout {
+  --stage-h: calc(100svh - var(--topbar-h) - var(--space-md) * 2);
+  display: grid;
+  grid-template-columns: min(calc(var(--stage-h) * 1000 / 1320), 58%) minmax(0, 34rem);
+  justify-content: space-between;
+  gap: var(--space-xl);
+  align-items: start;
+  margin-top: var(--space-xl);
+}
+
+/* The map ─────────────────────────────────────────────────────────────── */
+
+.journey-map {
+  position: relative;
+  margin: 0;
+}
+
+/* The entrance (journey-art.tsx): the road draws itself through its mask,
+   one wide stroke along it dashed to its length (pathLength 1), on the hero
+   ring's curve; each checkpoint turns up as the road reaches it (--d), and
+   its drawing, the scenery and the plane's flight path rise in after it,
+   the way the panel's text does. Until the page plays it, all of it waits
+   out of sight. */
+.journey-road-reveal {
+  stroke: #fff;
+  stroke-width: 40;
+  stroke-linecap: round;
+}
+
+.journey-map.is-held .journey-road-reveal,
+.journey-map.is-drawing .journey-road-reveal {
+  stroke-dasharray: 1 2;
+}
+
+.journey-map.is-held .journey-road-reveal {
+  stroke-dashoffset: 1;
+}
+
+.journey-map.is-drawing .journey-road-reveal {
+  animation: journey-road var(--road-dur) cubic-bezier(0.33, 0, 0.2, 1) var(--road-at) backwards;
+}
+
+.journey-map.is-held .journey-grow,
+.journey-map.is-held .journey-stop {
+  opacity: 0;
+}
+
+.journey-map.is-drawing .journey-grow {
+  animation: journey-rise 600ms var(--ease) var(--d, 0ms) backwards;
+}
+
+.journey-map.is-drawing .journey-stop {
+  animation: journey-stop-in 500ms var(--ease) var(--d, 0ms) backwards;
+}
+
+@keyframes journey-road {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes journey-stop-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+}
+
+.journey-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  color: var(--ink);
+}
+
+.journey-art path,
+.journey-art circle {
+  fill: none;
+}
+
+.journey-line path,
+.journey-line circle {
+  stroke: currentColor;
+  stroke-width: 1.5px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.journey-scenery {
+  color: var(--muted);
+}
+
+.journey-art-type {
+  fill: currentColor;
+  stroke: none;
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.journey-road-edge,
+.journey-road-fill,
+.journey-road-dash {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.journey-road-edge {
+  stroke: var(--ink);
+  stroke-width: 30;
+}
+
+.journey-road-fill {
+  stroke: var(--bg);
+  stroke-width: 26;
+}
+
+.journey-road-dash {
+  stroke: var(--muted);
+  stroke-width: 1px;
+  stroke-dasharray: 6 9;
+  vector-effect: non-scaling-stroke;
+}
+
+.journey-trail {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.5px;
+  stroke-linecap: round;
+  stroke-dasharray: 0.5 7;
+  vector-effect: non-scaling-stroke;
+}
+
+/* The checkpoints: real buttons, placed over the drawing in percentages of
+   its box, so they stay on the road at any width. */
+.journey-stop {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+  letter-spacing: 0.02em;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  transition:
+    color var(--dur-hover) var(--ease),
+    border-color var(--dur-hover) var(--ease),
+    background-color var(--dur-hover) var(--ease);
+}
+
+/* A 48px hit area around the 40px ring. */
+.journey-stop::after {
+  content: "";
+  position: absolute;
+  inset: -0.25rem;
+  border-radius: 50%;
+}
+
+.journey-stop.is-visited {
+  color: var(--accent);
+}
+
+/* Hover only where there is one: on touch it would stick after a tap. */
+@media (hover: hover) {
+  .journey-stop:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+}
+
+.journey-stop[aria-current="step"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.journey-stop:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.journey-stop-label {
+  position: absolute;
+  top: calc(100% + 0.375rem);
+  left: 50%;
+  padding: 0 0.25rem;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: var(--t-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.journey-stop[aria-current="step"] .journey-stop-label {
+  color: var(--ink);
+}
+
+/* The panel ───────────────────────────────────────────────────────────── */
+
+/* Three rows: the label (and, on a phone, Close) pinned at the top, the
+   story scrolling in the middle, previous and next pinned at the foot. A
+   long stop scrolls only its middle, so the controls never move. */
+.journey-panel {
+  display: flex;
+  flex-direction: column;
+  max-height: var(--stage-h);
+  overflow: hidden;
+  border-top: 1px solid var(--ink);
+  padding-top: var(--space-sm);
+}
+
+/* Desktop: an open stop always fills the stage, whatever its length, so
+   its label stays at the top and previous and next stay at the foot, level
+   with the bottom of the map, as you step through. (Phones set the sheet's
+   own height.) */
+@media (min-width: 1101px) {
+  .journey-panel[data-open="true"] {
+    height: var(--stage-h);
+  }
+}
+
+.journey-panel-content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* Each stop's story comes in as a case study card's text does: its number
+   turns in (hero-turn), its title rises out of a mask, and the rest follows
+   in short beats. The panel's top and its previous and next stay put, so
+   stepping along the road never moves the controls. The first prompt waits
+   for the page's heading to start (--enter-at). */
+.journey-panel-intro {
+  --enter-at: 300ms;
+}
+
+.journey-panel-num .turn-word > span {
+  animation: hero-turn 850ms cubic-bezier(0.2, 0.75, 0.25, 1) var(--enter-at, 0ms) backwards;
+}
+
+.journey-panel h2 .rise-line {
+  animation: journey-line-up 700ms var(--ease) calc(var(--enter-at, 0ms) + 60ms) backwards;
+}
+
+.journey-panel-eyebrow,
+.journey-panel-body,
+.journey-panel-images,
+.journey-panel-scroll > .journey-panel-link {
+  animation: journey-rise var(--dur-enter) var(--ease) var(--enter-at, 0ms) both;
+}
+
+.journey-panel-body {
+  animation-delay: calc(var(--enter-at, 0ms) + 140ms);
+}
+
+.journey-panel-images {
+  animation-delay: calc(var(--enter-at, 0ms) + 200ms);
+}
+
+.journey-panel-scroll > .journey-panel-link {
+  animation-delay: calc(var(--enter-at, 0ms) + 260ms);
+}
+
+@keyframes journey-line-up {
+  from {
+    transform: translateY(110%);
+  }
+}
+
+.journey-panel-top {
+  display: flex;
+  flex: none;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  padding-bottom: var(--space-sm);
+}
+
+.journey-panel-scroll {
+  display: grid;
+  flex: 1 1 auto;
+  align-content: start;
+  gap: var(--space-sm);
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+.journey-panel-eyebrow {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: var(--t-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.journey-panel-num {
+  font-family: var(--font-heading);
+  font-size: clamp(4rem, 7vw, 6.5rem);
+  font-weight: 100;
+  line-height: 0.8;
+  letter-spacing: -0.02em;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+}
+
+.journey-panel h2 {
+  font-family: var(--font-heading);
+  font-size: var(--t-h2);
+  font-weight: 550;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.journey-panel h2:focus {
+  outline: none;
+}
+
+.journey-panel h2:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.journey-panel-body {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.journey-panel-body p {
+  max-width: 46ch;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+/* Pictures under a story: portrait ones in pairs, wide ones stacked; flat,
+   square, with a footnote. */
+.journey-panel-images {
+  display: grid;
+  gap: var(--space-xxs);
+  margin: 0;
+}
+
+.journey-panel-images > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xxs);
+}
+
+.journey-panel-images > div[data-layout="stack"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Each picture keeps its own shape, from its width and height. A hairline
+   inside the edge keeps a white image from melting into a white page. */
+.journey-panel-images picture {
+  display: block;
+}
+
+/* Each picture opens full size, for the ones too detailed for the panel. */
+.journey-panel-images a {
+  display: block;
+  cursor: zoom-in;
+}
+
+.journey-panel-images a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.journey-panel-images img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--line);
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+}
+
+.journey-panel-images figcaption {
+  color: var(--muted);
+  font-size: var(--t-foot);
+  line-height: 1.55;
+}
+
+/* The house CTA: a word and an arrow that nudges right on hover. */
+.journey-panel-link {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 2.75rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color var(--dur-hover) var(--ease);
+}
+
+.journey-panel-link span {
+  display: inline-block;
+  transition: transform var(--dur-hover) var(--ease);
+}
+
+.journey-panel-link:hover {
+  color: var(--accent);
+}
+
+.journey-panel-link:hover span {
+  transform: translateX(6px);
+}
+
+.journey-panel-link:focus-visible,
+.journey-panel-nav button:focus-visible,
+.journey-panel-close:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.journey-panel-nav {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  margin-top: var(--space-sm);
+  padding-top: var(--space-xxs);
+  border-top: 1px solid var(--line);
+}
+
+.journey-panel-nav button,
+.journey-panel-close {
+  min-height: 2.75rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color var(--dur-hover) var(--ease);
+}
+
+.journey-panel-nav button:hover:not(:disabled),
+.journey-panel-close:hover {
+  color: var(--accent);
+}
+
+.journey-panel-nav button:disabled {
+  color: var(--muted);
+  opacity: 0.45;
+  cursor: default;
+}
+
+.journey-panel-count {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--t-label);
+  letter-spacing: 0.08em;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Only the sheet needs a close button, and only the map above it a start. */
+.journey-panel-close,
+.journey-start {
+  display: none;
+}
+
+@keyframes journey-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes journey-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The four chapter washes for the phone drawer, like watercolour washes:
+   peach for the curious kid (01-03), sand for the detours (04-06), olive
+   for finding design (07-09), slate for now (10-12). Each is mixed into
+   the page colour at --wash-mix; every one keeps body text, titles and the
+   stop label above 4.5:1 in both themes. */
+.journey-panel {
+  --wash-1: #C2562A;
+  --wash-2: #B08A1E;
+  --wash-3: #6B7224;
+  --wash-4: #3F6488;
+  --wash-mix: 10%;
+  --wash: var(--wash-3);
+}
+
+[data-theme="dark"] .journey-panel {
+  --wash-1: #D9784F;
+  --wash-2: #CDAA55;
+  --wash-3: #A3A85A;
+  --wash-4: #86A6C6;
+  --wash-mix: 12%;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .journey-panel {
+    --wash-1: #D9784F;
+    --wash-2: #CDAA55;
+    --wash-3: #A3A85A;
+    --wash-4: #86A6C6;
+    --wash-mix: 12%;
+  }
+}
+
+.journey-panel[data-chapter="1"] { --wash: var(--wash-1); }
+.journey-panel[data-chapter="2"] { --wash: var(--wash-2); }
+.journey-panel[data-chapter="3"] { --wash: var(--wash-3); }
+.journey-panel[data-chapter="4"] { --wash: var(--wash-4); }
+
+/* Phones and tablets: the map takes the width, and the panel becomes a
+   sheet over the bottom of the screen while a stop is open. Same break as
+   the About page's columns. */
+@media (max-width: 1100px) {
+  .journey-layout {
+    grid-template-columns: 1fr;
+  }
+
+  /* The sheet: always two-thirds of the screen, whatever the stop, so it
+     never jumps as you step through, and a third of the map stays above. */
+  /* Set apart from the map by colour rather than a rule: a soft wash in
+     the colour of the stop's chapter (see .journey-panel[data-chapter]),
+     with no lines inside it either. The label goes a step deeper than the
+     accent, to stay above 4.5:1 on every wash in both themes. */
+  .journey-panel {
+    --sheet-h: calc(100svh * 2 / 3);
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 30;
+    height: var(--sheet-h);
+    max-height: none;
+    padding: var(--space-xs) var(--gutter) env(safe-area-inset-bottom);
+    border-top: 0;
+    background: color-mix(in srgb, var(--wash) var(--wash-mix), var(--bg));
+    visibility: hidden;
+    transform: translateY(100%);
+    transition:
+      transform var(--dur-enter) var(--ease),
+      visibility 0s linear var(--dur-enter);
+  }
+
+  .journey-panel[data-open="true"] {
+    visibility: visible;
+    transform: none;
+    transition:
+      transform var(--dur-enter) var(--ease),
+      background-color var(--dur-enter) var(--ease);
+  }
+
+  .journey-panel-close {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* On the sheet the top row is a bar of its own, with Close in it. */
+  .journey-panel-top {
+    align-items: center;
+    padding-bottom: 0;
+    margin-bottom: var(--space-xs);
+  }
+
+  .journey-panel .journey-panel-eyebrow {
+    color: color-mix(in srgb, var(--accent) 80%, var(--ink));
+  }
+
+  .journey-panel-nav {
+    margin-top: 0;
+    border-top: 0;
+  }
+
+  .journey-start {
+    display: inline-flex;
+    margin-top: var(--space-sm);
+  }
+
+  /* While the sheet is up, room below the map lets any stop, even the last,
+     scroll into the strip of map above it. */
+  .journey[data-sheet="open"] .journey-wrap {
+    padding-bottom: calc(100svh * 2 / 3 + var(--space-md));
+  }
+
+  .journey-panel-num {
+    display: none;
+  }
+}
+
+@media (max-width: 980px) {
+  .journey .work-board-header {
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+  }
+
+  .journey-wrap {
+    width: calc(100% - (var(--gutter) * 2));
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+/* Phones: numbers only on the map; the place names live in the sheet. */
+@media (max-width: 760px) {
+  .journey-head h1 {
+    font-size: clamp(2.775rem, 12.75vw, 3.9rem);
+  }
+
+  .journey-stop {
+    width: 2rem;
+    height: 2rem;
+    font-size: 0.68rem;
+  }
+
+  .journey-stop::after {
+    inset: -0.375rem;
+  }
+
+  .journey-stop-label {
+    display: none;
+  }
+}
+
+/* On a phone the map draws at about a third of its size. The icons' lines
+   keep their width while the road's outline (part of the drawing) shrinks
+   with it, so the icons went heavy beside a faint road. Here both are
+   about 1px. */
+@media (max-width: 480px) {
+  .journey-line path,
+  .journey-line circle {
+    stroke-width: 1px;
+  }
+
+  .journey-road-edge {
+    stroke-width: 32;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-panel-num .turn-word > span,
+  .journey-panel h2 .rise-line,
+  .journey-panel-eyebrow,
+  .journey-panel-body,
+  .journey-panel-images,
+  .journey-panel-scroll > .journey-panel-link {
+    animation: none;
+  }
+
+  .journey-panel,
+  .journey-panel[data-open="true"],
+  .journey-stop,
+  .journey-panel-link,
+  .journey-panel-link span {
+    transition: none;
+  }
+}
+
+/* About: "and the rest.", a small corner below the fold. A row of
+   cards, each a thumbnail over a title and a one-line note: five across on
+   a desktop, three on a tablet, and on a phone a list with the thumbnail
+   at the left. Only linked cards react to hover. */
+/* The same space above and below: the intro's --gap-group above, and
+   below, that less the footer's own top margin, so the cards sit midway
+   between the resume button and the footer's rule. */
+.about-elsewhere {
+  width: 100%;
+  max-width: calc(var(--container) + 2 * (var(--gutter) + 48px));
+  margin: 0 auto;
+  padding: 0 calc(var(--gutter) + 48px) calc(var(--gap-group) - var(--s4));
+}
+
+.about-elsewhere-inner {
+  display: grid;
+  gap: var(--space-md);
+}
+
+/* A section title, not a label: the heading face at the h2 size, like the
+   headline at the top of the page. */
+.about-elsewhere h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--t-h2);
+}
+
+.about-elsewhere ul {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-md) var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-elsewhere li > a,
+.about-elsewhere li > div {
+  display: grid;
+  align-content: start;
+  gap: var(--space-xs);
+  height: 100%;
+}
+
+.about-elsewhere-thumb {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+}
+
+.about-elsewhere-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--dur-enter) var(--ease);
+}
+
+/* The live map, cropped to its first stops; its line art drawn finer, to
+   suit the smaller size. */
+.about-elsewhere-thumb .journey-art {
+  position: absolute;
+  top: -4%;
+  left: 0;
+  transition: transform var(--dur-enter) var(--ease);
+}
+
+.about-elsewhere-thumb .journey-line path,
+.about-elsewhere-thumb .journey-line circle {
+  stroke-width: 1px;
+}
+
+/* A book I'm reading, not one I made: set in type, on a wash of the
+   accent, rather than borrowing its cover. */
+.about-elsewhere-book {
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg));
+}
+
+.about-elsewhere-book path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.about-elsewhere-book .about-elsewhere-book-text {
+  stroke: var(--muted);
+}
+
+.about-elsewhere-text {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.about-elsewhere-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  color: var(--ink);
+  font-size: 1rem;
+  transition: color var(--dur-hover) var(--ease);
+}
+
+/* Two set lines, never wrapped further, so every note is the same height
+   on every screen; the data keeps each line short enough to fit. */
+.about-elsewhere-note {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.about-elsewhere-note > span:not(.sr-only) {
+  display: block;
+  white-space: nowrap;
+}
+
+.about-elsewhere-arrow {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  transition:
+    color var(--dur-hover) var(--ease),
+    transform var(--dur-hover) var(--ease);
+}
+
+@media (hover: hover) {
+  .about-elsewhere a:hover .about-elsewhere-title,
+  .about-elsewhere a:hover .about-elsewhere-arrow {
+    color: var(--accent);
+  }
+
+  .about-elsewhere a:hover .about-elsewhere-arrow {
+    transform: translateX(4px);
+  }
+
+  .about-elsewhere a:hover .about-elsewhere-thumb img,
+  .about-elsewhere a:hover .about-elsewhere-thumb .journey-art {
+    transform: scale(1.03);
+  }
+}
+
+.about-elsewhere a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+/* The entrance (OffDuty in AboutMe.tsx), a case study cover's at card
+   size: each picture rises out of its frame's lower edge turned 3deg and
+   levels out as it lands (cover-turn), the frame's hairline fading in with
+   it, one card after another (--card-d). Set as `translate` and `rotate`,
+   apart from the `transform` the hover zooms with. The arrow fades in after
+   the title. */
+.about-elsewhere.is-held .about-elsewhere-thumb {
+  outline-color: transparent;
+}
+
+.about-elsewhere.is-held .about-elsewhere-thumb > * {
+  translate: 0 110%;
+  rotate: 3deg;
+}
+
+.about-elsewhere.is-turning .about-elsewhere-thumb {
+  transition: outline-color 600ms var(--ease) var(--card-d, 0ms);
+}
+
+.about-elsewhere.is-turning .about-elsewhere-thumb > * {
+  animation: cover-turn 850ms cubic-bezier(0.2, 0.75, 0.25, 1) var(--card-d, 0ms) backwards;
+}
+
+.about-elsewhere.is-held .about-elsewhere-arrow {
+  opacity: 0;
+}
+
+.about-elsewhere.is-turning .about-elsewhere-arrow {
+  animation: journey-fade 600ms var(--ease) calc(var(--card-d, 0ms) + 350ms) backwards;
+}
+
+/* Five across only where each card is wide enough (191px at 1280) for the
+   notes' longest line. */
+@media (max-width: 1279px) {
+  .about-elsewhere ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 980px) {
+  .about-elsewhere {
+    width: calc(100% - (var(--gutter) * 2));
+    padding-right: 0;
+    padding-left: 0;
+  }
+}
+
+/* Phones: a list, the thumbnail small at the left of its title and note. */
+@media (max-width: 760px) {
+  /* The first row brings its own top padding, so the title needs less. */
+  .about-elsewhere-inner {
+    gap: var(--space-xs);
+  }
+
+  .about-elsewhere ul {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .about-elsewhere li + li {
+    border-top: 1px solid var(--line);
+  }
+
+  .about-elsewhere li > a,
+  .about-elsewhere li > div {
+    grid-template-columns: 5rem minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-xs) 0;
+  }
+
+  /* A touch smaller, so both lines fit beside the thumbnail down to a
+     320px screen. */
+  .about-elsewhere-note {
+    font-size: 0.875rem;
+  }
+
+  .about-elsewhere-book path {
+    stroke-width: 1px;
+  }
+
+  /* At a phone's small thumbnail the whole map shrinks to a tenth of its
+     size while its lines and dashes keep theirs, so the icons clog and the
+     road turns heavy. A closer crop instead: the first stops' drawings
+     between two stretches of road. */
+  .about-elsewhere-thumb .journey-art {
+    top: -16%;
+    left: -5%;
+    width: 175%;
+    max-width: none;
+  }
+
+  /* Finer lines still, the road's outline matched to them, and shorter
+     dashes, to suit the small size. */
+  .about-elsewhere-thumb .journey-line path,
+  .about-elsewhere-thumb .journey-line circle {
+    stroke-width: 0.75px;
+  }
+
+  .about-elsewhere-thumb .journey-road-edge {
+    stroke-width: 35;
+  }
+
+  .about-elsewhere-thumb .journey-road-dash {
+    stroke-width: 0.75px;
+    stroke-dasharray: 3 4;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-elsewhere-thumb img,
+  .about-elsewhere-thumb .journey-art,
+  .about-elsewhere-title,
+  .about-elsewhere-arrow {
+    transition: none;
+  }
 }
