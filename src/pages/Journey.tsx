@@ -20,6 +20,11 @@ import { scrollPageTo } from "../lib/smooth-scroll";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const TOTAL = journeyStops.length;
+
+/** Sets a title written *like this* in a paragraph in italics. */
+const withItalics = (text: string) =>
+  text.split(/\*([^*]+)\*/).map((part, i) => (i % 2 ? <em key={i}>{part}</em> : part));
+
 // Matches the CSS break where the panel becomes a sheet over the map.
 const SHEET_QUERY = "(max-width: 1100px)";
 // When each checkpoint turns up, as the drawing road reaches it.
@@ -278,7 +283,7 @@ export const Journey = () => {
                   </h2>
                   <div className="journey-panel-body">
                     {stop.body.map((para) => (
-                      <p key={para.slice(0, 32)}>{para}</p>
+                      <p key={para.slice(0, 32)}>{withItalics(para)}</p>
                     ))}
                   </div>
                   {stop.images && (

@@ -1,6 +1,9 @@
 @import url("https://cdn.jsdelivr.net/npm/@fontsource/inter/index.css");
 /* Medium, for the records mock's emphasis (current crumb, active item). */
 @import url("https://cdn.jsdelivr.net/npm/@fontsource/inter/500.css");
+/* Inter's true italic, for a book title in the journey's story text (the
+   browser fetches it only when one is on screen). */
+@import url("https://cdn.jsdelivr.net/npm/@fontsource/inter/400-italic.css");
 @import url("https://cdn.jsdelivr.net/npm/@fontsource/inter-tight/index.css");
 /* A serif italic, for the one accented word in the hero statement
    ("psychology"), against the grotesk around it. */

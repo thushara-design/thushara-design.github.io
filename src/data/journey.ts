@@ -18,6 +18,8 @@ export interface JourneyStop {
   label: string;
   eyebrow: string;
   title: string;
+  /** Paragraphs. A title inside one goes in asterisks, *like this*, to be
+   *  set in italics. */
   body: string[];
   link?: { href: string; text: string; external?: boolean };
   /** Pictures shown under the story: portrait ones two to a row, wide ones
@@ -45,8 +47,8 @@ export const journeyStops: JourneyStop[] = [
     eyebrow: "Age 5",
     title: "Dangerously curious",
     body: [
-      "At five, my curiosity nearly got me killed. Twice. Once, I almost drowned trying to look underwater. The other time, it landed me in hospital.",
-      "That same year, I picked up watercolours, a considerably safer way to explore the world.",
+      "I've always been curious about how things work. At five, that curiosity occasionally got me into trouble. Once, I nearly drowned trying to look underwater. Another time, it landed me in hospital.",
+      "Around the same time, I discovered watercolours. A much safer way to explore the world.",
       "I didn't know it then, but curiosity and the urge to create would become the two threads running through every stop on this map.",
     ],
     x: 140,
@@ -58,9 +60,8 @@ export const journeyStops: JourneyStop[] = [
     eyebrow: "School",
     title: "The chart nobody knew I made",
     body: [
-      "I was one of the top students in school, and creativity never looked like a career. It was just the thing everyone came to me for: magazines, charts, models. In 7th grade I even sold paper-quilled art to friends.",
-      "In one competition, I made the chart for my team, Group A. Group B's leader was struggling, so I quietly made theirs too, without telling anyone or taking credit. Teachers and students ended up praising both.",
-      "Looking back, that was my first design job: making something clear for someone who was stuck.",
+      "I once made charts for two competing teams in a school competition. Group A was my team; Group B needed a hand. I made both, and only Group B's leader knew about it. It was our little secret.",
+      "Looking back, I think this says something about my relationship with design. I didn't do it for the credit, the praise or even the competition. I simply loved making things. The joy was in the process itself.",
     ],
     x: 500,
     y: 190,
@@ -71,7 +72,9 @@ export const journeyStops: JourneyStop[] = [
     eyebrow: "After school",
     title: "The crossroads",
     body: [
-      "But when school ended, creativity wasn't on the list. My options were nursing; a BSc in my hometown; expensive NEET/JEE coaching my parents would have to pay for, betting years on something I wasn't passionate about; or becoming a nun. Seriously.",
+      "But when school ended, creativity wasn't on the list. Neither I nor anyone around me had really considered design as a career.",
+      "The options I was looking at were mostly practical ones: nursing, other healthcare degrees, or an IT degree in my hometown. There was also an unspoken expectation to choose something that would help me earn quickly and eventually move abroad.",
+      "None of these paths felt quite right. And I wasn't ready to invest years of my life, or my parents' money, in something I wasn't sure I wanted.",
     ],
     x: 860,
     y: 140,
@@ -83,8 +86,9 @@ export const journeyStops: JourneyStop[] = [
     eyebrow: "Mumbai",
     title: "The sensible choice",
     body: [
-      "So I picked the option that kept the most doors open: BSc Statistics at St. Xavier's, Mumbai. It was affordable and versatile, it sounded sensible to everyone else, and it took me far from home.",
-      "It also came with maths, physics and a lot of calculus.",
+      "So I picked the option that kept the most doors open: a BSc in Statistics at St. Xavier's, Mumbai. It was affordable, versatile, sounded sensible to everyone else, and gave me a chance to move far from home.",
+      "I also liked that college was about more than academics. There was a real emphasis on extracurriculars, exploring interests, and developing as a person.",
+      "Of course, it also came with maths, physics and a lot of calculus (a LOT).",
     ],
     x: 820,
     y: 420,
@@ -96,9 +100,9 @@ export const journeyStops: JourneyStop[] = [
     eyebrow: "A full-moon day",
     title: "Swallowing sand",
     body: [
-      "But calculus felt like swallowing sand. I kept asking myself: Why am I doing this? Who is it for? When will I see the impact of any of it?",
-      "So on a full-moon day (lol), I quit.",
-      "I chose psychology instead, because it shows up everywhere: finance, healthcare, design. It's also how I try to understand myself and the people around me, and reading Jung's Map of the Soul really helped with that.",
+      "But calculus felt like swallowing sand. I kept asking myself: Why am I doing this? Who is it for? When will I actually see the impact of any of it?",
+      "So, after a year, on a full-moon day (lol), I decided to drop out.",
+      "I turned to psychology instead. I was fascinated by how it could explain so much about the world around us, from finance and healthcare to the way people think and behave. It also gave me a framework for understanding myself. Reading Jung's *Map of the Soul* was particularly influential in that regard.",
     ],
     x: 480,
     y: 470,
@@ -109,8 +113,8 @@ export const journeyStops: JourneyStop[] = [
     eyebrow: "2020",
     title: "Back to watercolour",
     body: [
-      "But it was 2020. Most of the scholarships I'd applied for abroad were cancelled, so I studied psychology through distance education, from home, in a rather remote area.",
-      "With the world on pause, I went back to the thing I'd started at five. I posted my watercolours on Instagram, and people began asking for prints and digital files.",
+      "But then came 2020. The pandemic disrupted most of the plans I'd made, including the scholarships I'd applied for abroad. I ended up studying psychology through distance education, from home, in a rather remote part of the country.",
+      "With the world on pause, I returned to something familiar for fun: watercolours. I started posting my paintings on Instagram, and soon people began asking for prints and digital copies.",
     ],
     images: [
       {
@@ -215,9 +219,9 @@ export const journeyStops: JourneyStop[] = [
     eyebrow: "Gistly",
     title: "The only designer in the room",
     body: [
-      "Then I found the right place. I joined Gistly as its first and only product designer, on an AI product for enterprise teams.",
-      "It wasn't easy. I was the only designer, so I found three mentors, experienced designers I could bring my work and my questions to.",
-      "Despite the struggles of an early-stage startup, I stayed, because the work was almost intoxicating: real ownership, a lean, agile and supportive team, getting into the code, and genuinely complex flows like this one, where reviewers confirm or correct each AI answer.",
+      "Then I found Gistly. I joined as its first and only product designer, working on an AI product for enterprise teams.",
+      "I'd worked on mobile apps and consumer-facing products before, but this was an entirely different world. I was the only designer, and there wasn't always someone around to tell me whether I was getting things right. So I found three mentors online: experienced designers from around the world whom I could share my work with, ask questions and learn from. Their guidance gave me the confidence to trust my own decisions.",
+      "Despite the uncertainties of an early-stage startup, I stayed because I loved the work and the team. The ownership, the lean and agile team, the opportunity to get into the code, and the genuinely complex problems we were solving. Like this human-in-the-loop workflow, where reviewers confirm or correct individual AI answers.",
       "I'm still making charts for other people. Now they're called dashboards.",
     ],
     images: [
